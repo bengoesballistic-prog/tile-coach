@@ -1,0 +1,21 @@
+{
+  "id": "test-card",
+  "lines": [
+    {"id": "L1", "text": "FF 111a 4444a 77b DDDb", "slide": false, "concealed": false, "value": 25},
+    {"id": "L2", "text": "222a 55a 8888b 000 EE", "slide": false, "concealed": false, "value": 25},
+    {"id": "L3", "text": "1111a 66b 888c RRR GG", "slide": false, "concealed": false, "value": 30},
+    {"id": "L4", "text": "FF 11a 444a 6666a DDDa", "slide": true, "concealed": false, "value": 30},
+    {"id": "L5", "text": "11111a 555b 8888c WW", "slide": false, "concealed": false, "value": 45},
+    {"id": "L6", "text": "777777a 22b 44b 0000", "slide": false, "concealed": false, "value": 50},
+    {"id": "L7", "text": "FFFFF 333a 8a S NNNN", "slide": false, "concealed": false, "value": 40},
+    {"id": "L8", "text": "222a 55a 7777a DDDb EE", "slide": false, "concealed": false, "value": 35},
+    {"id": "L9", "text": "147a 258b 168c NN EE 0", "slide": false, "concealed": true, "value": 60},
+    {"id": "L10", "text": "000 33a 5555a 888b DDb", "slide": false, "concealed": true, "value": 50},
+    {"id": "L11", "text": "SSS 168a 9999a 44b 0 F", "slide": false, "concealed": false, "value": 50},
+    {"id": "L12", "text": "FF 111a 4444a 77b RRR", "slide": false, "concealed": false, "value": 30},
+    {"id": "L13", "text": "FFFF 22b 666b 77a 777a", "slide": false, "concealed": false, "value": 45},
+    {"id": "L14", "text": "11a 3333a 6b DDDa EEEE", "slide": true, "concealed": false, "value": 40},
+    {"id": "L15", "text": "0000 33a 555a 888b DDb", "slide": false, "concealed": false, "value": 45},
+    {"id": "L16", "text": "FFFFFF 1a 4b 88c DDDDc", "slide": false, "concealed": false, "value": 55}
+  ]
+}

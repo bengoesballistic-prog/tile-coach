@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a photo of your tiles</title>
+<style>
+:root { color-scheme: dark; --felt: #8a1c17; --shade: #5f100d; --ivory: #f8f1e1; --ink: #1d1512;
+  --tc-white: #ffffff; --tc-red: #ff7b7b; --tc-green: #5dff97; --tc-blue: #74c7ff; --tc-pink: #ff9cf0; --tc-gold: #ffd84d; --tc-amber: #ffb340; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; min-height: 100svh; background: var(--felt); color: var(--ivory); font: 16px/1.5 "Noto Sans", system-ui, sans-serif; }
+main { max-width: 760px; margin: auto; padding: 16px; display: grid; gap: 16px; }
+h1 { margin: 0; font: 800 28px/1.1 "Archivo", system-ui, sans-serif; font-stretch: 112%; }
+p { margin: 0; }
+label.pick { justify-self: start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; background: var(--ivory); color: var(--ink); font-weight: 600; box-shadow: 0 5px 0 #c9b98f; cursor: pointer; }
+label.pick:focus-within { outline: 3px solid #fff; outline-offset: 3px; }
+input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.picture { position: relative; background: #000; border-radius: 12px; overflow: hidden; }
+.picture img { display: block; width: 100%; }
+.picture svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.found { background: #000; border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
+.tiles { display: flex; flex-wrap: wrap; gap: 6px; }
+.tiles span { width: 34px; } .tiles .doubt { opacity: .5; }
+.tc-face { display: block; width: 100%; height: auto; } .tc-outline { stroke-width: 1.8; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="./photo.tsx"></script>
+</body>
+</html>

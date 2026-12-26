@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.wearables-test/
+*.log
+try
+tests/e2e/shots
+*.so
+__pycache__/

@@ -1,0 +1,207 @@
+:root {
+  color-scheme: dark;
+  /* Tile inks: bright on a display where black is see-through. */
+  --tc-white: #ffffff;
+  --tc-red: #ff7b7b;
+  --tc-green: #5dff97;
+  --tc-blue: #74c7ff;
+  --tc-pink: #ff9cf0;
+  --tc-gold: #ffd84d;
+  --tc-amber: #ffb340;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: var(--uit-color-background-window);
+}
+
+body {
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.tc-screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uit-spacing-small);
+  block-size: 100%;
+  min-block-size: 0;
+  padding: var(--uit-spacing-medium) var(--uit-spacing-large) 0;
+  color: var(--uit-color-text-primary);
+}
+
+.tc-title { text-align: center; }
+.tc-line { margin: 0; }
+.tc-headline { display: flex; align-items: baseline; gap: var(--uit-spacing-sm-med); white-space: nowrap; }
+.tc-headline > p { margin: 0; }
+
+/* Tiles */
+.tc-face { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
+.tc-hand { display: flex; align-items: flex-end; gap: 0.4%; padding-block-start: 3.2%; min-block-size: 13.5%; }
+.tc-tile {
+  flex: 0 1 6.7%;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  outline: none;
+  position: relative;
+}
+.tc-gap { margin-inline-start: 1.4%; }
+.tc-tile .tc-outline { stroke-width: 1.6; }
+.tc-drawn::after {
+  content: '';
+  position: absolute;
+  inset-inline: 30%;
+  inset-block-start: -12%;
+  border-block-start: solid;
+  color: var(--tc-white);
+}
+.tc-tile:focus .tc-outline { stroke: var(--tc-white); stroke-width: 3.6; }
+.tc-tile:focus::before {
+  content: '';
+  position: absolute;
+  inset-inline: 12%;
+  inset-block-end: -14%;
+  border-block-end: thick solid var(--tc-white);
+  border-radius: var(--uit-corner-radius-xxsmall);
+}
+.tc-lifted { transform: translateY(-24%); }
+.tc-lifted .tc-face { filter: drop-shadow(0 0 var(--uit-spacing-xsmall) var(--tc-gold)) drop-shadow(0 0 var(--uit-spacing-sm-med) var(--tc-gold)); }
+.tc-lifted .tc-outline,
+.tc-lifted:focus .tc-outline { stroke: var(--tc-gold); stroke-width: 3.4; }
+.tc-marked .tc-outline { stroke: var(--tc-amber); stroke-width: 3.4; stroke-dasharray: 5 3; }
+.tc-meld { display: flex; align-items: center; flex: 0 1 auto; margin-inline-start: 1.6%; min-inline-size: 0; }
+.tc-meld .tc-face { inline-size: calc(var(--uit-spacing-xsmall) * 8.4); }
+.tc-meld .tc-face + .tc-face { margin-inline-start: calc(var(--uit-spacing-xsmall) * -2); }
+
+/* Counts */
+.tc-counts, .tc-waits { display: flex; flex-wrap: wrap; align-items: center; gap: var(--uit-spacing-small) var(--uit-spacing-sm-med); }
+.tc-count, .tc-wait { display: inline-flex; align-items: center; gap: var(--uit-spacing-xsmall); }
+.tc-count .tc-face { inline-size: calc(var(--uit-spacing-xsmall) * 7); }
+.tc-details { display: flex; flex-direction: column; gap: var(--uit-spacing-sm-med); }
+.tc-details .tc-count .tc-face { inline-size: calc(var(--uit-spacing-xsmall) * 9.6); }
+.tc-ready { display: flex; flex-direction: column; gap: var(--uit-spacing-small); }
+.tc-ready:not(.tc-compact) .tc-wait { flex-direction: column; }
+.tc-ready:not(.tc-compact) .tc-face { inline-size: calc(var(--uit-spacing-xsmall) * 12.8); }
+/* Nine winning tiles still fit in one line; thirteen take two. */
+.tc-ready:not(.tc-compact) .tc-waits:has(> :nth-child(7)) .tc-face { inline-size: calc(var(--uit-spacing-xsmall) * 9); }
+.tc-compact { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.tc-compact .tc-face { inline-size: calc(var(--uit-spacing-xsmall) * 7); }
+.tc-lines { display: flex; flex-direction: column; }
+
+.tc-warning { display: flex; align-items: center; gap: var(--uit-spacing-small); }
+.tc-warning > * { margin: 0; }
+.tc-sign { inline-size: calc(var(--uit-spacing-xsmall) * 6.4); flex: none; }
+
+.tc-info { display: flex; flex-direction: column; gap: var(--uit-spacing-2xs); min-block-size: 18.5%; justify-content: flex-start; }
+.tc-middle { flex: 1 1 0; min-block-size: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: var(--uit-spacing-small); }
+
+/* Camera */
+.tc-video { position: absolute; inset: 0 auto auto 0; inline-size: var(--uit-spacing-2xs); opacity: 0; pointer-events: none; }
+.tc-marked-info { position: relative; padding-inline-end: calc(var(--uit-spacing-xsmall) * 13); }
+.tc-mark { position: absolute; inset-block-start: var(--uit-spacing-xsmall); inset-inline-end: 0; inline-size: calc(var(--uit-spacing-xsmall) * 11); }
+.tc-reading { flex: 1 1 0; min-block-size: 0; display: flex; gap: var(--uit-spacing-large); align-items: center; }
+.tc-reading-text { display: flex; flex-direction: column; gap: var(--uit-spacing-small); }
+.tc-map { block-size: 96%; flex: none; max-inline-size: 45%; }
+.tc-screen .tc-following { text-align: center; }
+
+/* Pad */
+.tc-pad { display: flex; flex-direction: column; gap: var(--uit-spacing-xsmall); flex: 1 1 0; min-block-size: 0; }
+.tc-pad-row { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); flex: 0 1 auto; min-block-size: 0; gap: var(--uit-spacing-xsmall); opacity: 0.55; }
+.tc-pad-row:focus-within { opacity: 1; }
+/* When the lines above the hand need more room, the pad gets a little smaller instead of running under the buttons. */
+.tc-key { display: flex; min-block-size: 0; padding: 0; border: 0; background: none; color: inherit; outline: none; }
+.tc-key .tc-outline { stroke-width: 1.3; }
+.tc-key:focus .tc-outline { stroke: var(--tc-white); stroke-width: 4; }
+.tc-key:focus .tc-face { filter: drop-shadow(0 0 var(--uit-spacing-small) currentColor); }
+.tc-key > .tc-face { min-block-size: 0; }
+/* The toolkit sets the opacity of a control itself. */
+.tc-gone > .tc-face { opacity: 0.3; }
+
+/* Choices */
+.tc-screen .tc-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--uit-spacing-small);
+  padding: var(--uit-spacing-small) var(--uit-spacing-medium);
+  border: medium solid transparent;
+  border-radius: var(--uit-corner-radius-xsmall);
+  background: none;
+  color: inherit;
+  outline: none;
+  font: inherit;
+}
+.tc-screen .tc-choice:focus { border-color: var(--tc-white); box-shadow: 0 0 var(--uit-spacing-medium) var(--tc-blue); }
+.tc-rows { display: flex; flex-direction: column; flex: 1 1 0; min-block-size: 0; }
+.tc-screen .tc-row { padding-block: var(--uit-spacing-sm-med); inline-size: 100%; justify-content: space-between; text-align: start; }
+.tc-screen .tc-row-value { margin-inline-start: auto; }
+.tc-arrow { opacity: 0.6; padding-inline: var(--uit-spacing-small); }
+.tc-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--uit-spacing-xsmall); }
+.tc-screen .tc-seat { padding-block: 0; border-width: thin; border-radius: var(--uit-corner-radius-xxsmall); opacity: 0.7; }
+.tc-strip-one { grid-template-columns: minmax(0, 1fr); }
+.tc-screen .tc-seat.tc-selected { border-color: var(--tc-gold); color: var(--tc-gold); opacity: 1; }
+/* A long list scrolls in the toolkit's view, which reaches both edges; the padding keeps the glow of the focused choice whole. */
+.tc-picker-view { align-self: stretch; min-block-size: 0; margin-inline: calc(-1 * var(--uit-spacing-large)); }
+.tc-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uit-spacing-small);
+  justify-content: center;
+  align-content: flex-start;
+  padding-block: var(--uit-spacing-small);
+  padding-inline: var(--uit-spacing-large);
+  scroll-padding: var(--uit-spacing-small);
+}
+.tc-screen .tc-option { border-color: var(--uit-color-border-primary); }
+.tc-tiles { display: inline-flex; gap: var(--uit-spacing-2xs); }
+.tc-tiles .tc-face { inline-size: calc(var(--uit-spacing-xsmall) * 8); }
+
+.tc-claim { min-block-size: 0; display: flex; flex-direction: column; align-items: center; gap: var(--uit-spacing-small); }
+.tc-claim p { margin: 0; }
+.tc-thrown { inline-size: calc(var(--uit-spacing-xsmall) * 17.6); }
+
+.tc-others { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tc-other { display: flex; flex-direction: column; align-items: center; gap: var(--uit-spacing-small); opacity: 0.6; }
+.tc-other > .tc-face, .tc-blank { inline-size: calc(var(--uit-spacing-xsmall) * 14.4); }
+.tc-newest { opacity: 1; }
+.tc-sets { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--uit-spacing-xsmall) var(--uit-spacing-small); }
+.tc-small-set { display: inline-flex; align-items: center; gap: var(--uit-spacing-2xs); }
+.tc-small-set .tc-face { inline-size: calc(var(--uit-spacing-xsmall) * 7); }
+
+.tc-result { display: flex; flex-direction: column; gap: var(--uit-spacing-medium); }
+.tc-result-top { display: flex; align-items: center; gap: var(--uit-spacing-medium); }
+.tc-result-top p { margin: 0; }
+.tc-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--uit-spacing-large); }
+
+.tc-body { flex: 1 1 0; min-block-size: 0; display: flex; flex-direction: column; gap: var(--uit-spacing-small); }
+.tc-heard { display: flex; flex-wrap: wrap; align-items: center; gap: var(--uit-spacing-small); }
+.tc-heard .tc-face { inline-size: calc(var(--uit-spacing-xsmall) * 8.8); }
+.tc-list { flex: 1 1 0; min-block-size: 0; margin-inline: calc(-1 * var(--uit-spacing-large)); }
+.tc-list-inset { display: flex; flex-direction: column; padding-inline: var(--uit-spacing-large); }
+.tc-groups { display: flex; flex-wrap: wrap; gap: var(--uit-spacing-xsmall); }
+.tc-screen .tc-group { padding: var(--uit-spacing-xsmall) var(--uit-spacing-small); border-color: currentColor; }
+
+.tc-lesson { flex: 1 1 0; min-block-size: 0; display: flex; flex-direction: column; gap: var(--uit-spacing-medium); }
+.tc-lesson .tc-hand { block-size: 19%; }
+.tc-versus { display: flex; justify-content: space-evenly; }
+.tc-versus > span { display: flex; flex-direction: column; align-items: center; }
+.tc-versus .tc-face { inline-size: calc(var(--uit-spacing-xsmall) * 13.6); }
+
+.tc-rail, .tc-foot { margin-inline: calc(-1 * var(--uit-spacing-large)); padding-block-end: var(--uit-spacing-xsmall); }
+.tc-foot { text-align: center; }
+/* The toolkit draws a button without focus smaller; its text still has to be 20 pixels high. */
+.tc-rail, .tc-foot { --uit-scaled-font-size-24: calc(var(--uit-spacing-xsmall) * 6.4); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tc-lifted { transition: transform 160ms ease-out; }
+}

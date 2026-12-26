@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tile Coach test page</title>
+<meta name="claude:search" content="A mahjong coach for smart glasses, running in a square black screen with buttons for swiping, pinching and going back. The player enters tiles, sees the suggested discard, and can play a practice hand against three computer players. Hong Kong, Riichi and American rules. Red page with ivory mahjong tiles as controls.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans:wght@400;600&display=swap">
+<style>
+:root { color-scheme: dark; --felt: #8a1c17; --shade: #5f100d; --ivory: #f8f1e1; --ink: #1d1512; --size: min(100vw - 32px, 600px, 100svh - 372px); }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; min-height: 100svh; background: var(--felt); color: var(--ivory); font: 16px/1.5 "Noto Sans", system-ui, sans-serif; display: grid; place-items: start center; }
+main { display: grid; justify-items: center; gap: 16px; padding: 16px; width: 100%; max-width: 1040px; }
+h1 { margin: 0; font: 800 32px/1.05 "Archivo", system-ui, sans-serif; font-stretch: 112%; }
+header { text-align: center; }
+header p { margin: 4px 0 0; }
+.lens { position: relative; width: max(260px, var(--size)); aspect-ratio: 1; background: #000; border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 6px var(--shade); }
+iframe { position: absolute; inset: 0 auto auto 0; width: 600px; height: 600px; border: 0; transform-origin: 0 0; background: #000; }
+/* Black is see-through on the glasses: with the camera on, its picture stands in for the world behind the app. */
+#world { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.6); }
+#world:not([hidden]) + iframe { mix-blend-mode: screen; }
+#touch { position: absolute; inset: 0; touch-action: none; cursor: grab; }
+.typing #touch { display: none; }
+.pad { display: grid; grid-template: repeat(3, 56px) / repeat(3, 76px); gap: 8px; }
+button { border: 0; border-radius: 10px; background: var(--ivory); color: var(--ink); font: 600 17px/1 "Noto Sans", system-ui, sans-serif; box-shadow: 0 5px 0 #c9b98f, 0 7px 0 var(--shade); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+button:active { transform: translateY(4px); box-shadow: 0 1px 0 #c9b98f, 0 3px 0 var(--shade); }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+button:disabled { opacity: .45; cursor: default; }
+button svg { display: block; margin: auto; }
+[data-key=ArrowUp] { grid-area: 1 / 2; } [data-key=ArrowLeft] { grid-area: 2 / 1; } [data-key=Enter] { grid-area: 2 / 2; }
+[data-key=ArrowRight] { grid-area: 2 / 3; } [data-key=ArrowDown] { grid-area: 3 / 2; } [data-key=Back] { grid-area: 3 / 1; }
+#photo { min-height: 48px; padding: 0 22px; }
+dialog { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--felt); }
+dialog iframe { position: static; width: 100%; height: calc(100% - 64px); background: var(--felt); }
+#close { margin: 8px 16px; min-height: 44px; padding: 0 22px; }
+.help { max-width: 560px; }
+.help p, .help ul { margin: 0 0 8px; } .help ul { padding-inline-start: 20px; } .help li + li { margin-top: 4px; }
+@media (min-width: 960px) {
+  :root { --size: min(600px, 100svh - 48px); }
+  main { grid-template: auto auto auto 1fr / auto minmax(280px, 380px); gap: 20px 40px; align-items: start; justify-items: start; justify-content: center; }
+  .lens { grid-area: 1 / 1 / 5 / 2; } header { text-align: start; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Tile Coach</h1>
+    <p>The glasses app, running here so you can try it.</p>
+  </header>
+  <div class="lens" id="lens">
+    <video id="world" muted playsinline hidden></video>
+    <iframe id="app" src="app/index.html" title="Tile Coach as seen on the glasses" allow="camera"></iframe>
+    <div id="touch"></div>
+  </div>
+  <div class="pad" id="pad">
+    <button type="button" data-key="ArrowUp" aria-label="Swipe up"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" data-key="ArrowLeft" aria-label="Swipe left"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" data-key="Enter">Pinch</button>
+    <button type="button" data-key="ArrowRight" aria-label="Swipe right"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" data-key="ArrowDown" aria-label="Swipe down"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" data-key="Back" id="back" disabled>Back</button>
+  </div>
+  <button type="button" id="photo">Check a photo of your tiles</button>
+  <div class="help">
+    <p>Swipe or tap on the black screen, or press the tiles. On a computer, use the arrow keys, Enter to pinch and Esc for Back.</p>
+    <ul>
+      <li>With your own tiles: pinch to start and allow the camera. The first time this page loads again after that, so pinch once more. Hold the phone upright where your eyes would be, with your own row standing in the lower half of the picture: 14 tiles when you are East, as set at first, otherwise 13.</li>
+      <li>Then play on: draw, throw, and let others throw to the middle. The app should follow without a touch.</li>
+      <li>Without tiles: swipe down to Play, choose Practice, then pinch.</li>
+      <li>The live camera needs a normal browser such as Safari or Chrome. Inside the Claude app it stays off, but “Check a photo” works there too.</li>
+    </ul>
+  </div>
+</main>
+<dialog id="check" aria-label="Check a photo of your tiles"><button type="button" id="close">Back to the app</button></dialog>
+<script>
+{
+  const frame = document.getElementById('app'), lens = document.getElementById('lens'), touch = document.getElementById('touch');
+  const press = key => frame.contentWindow.postMessage({tileCoach: 'press', key}, '*');
+  const focusApp = () => frame.contentWindow.focus();
+  const fit = new ResizeObserver(() => { frame.style.transform = `scale(${lens.clientWidth / 600})`; });
+  fit.observe(lens);
+
+  // The app must keep the focus, or its glow would go out while something out here is pressed.
+  document.addEventListener('mousedown', event => { if (!check.open) { event.preventDefault(); focusApp(); } });
+
+  // The photo check loads only when it is wanted.
+  const check = document.getElementById('check');
+  document.getElementById('photo').addEventListener('click', () => {
+    if (!check.querySelector('iframe')) {
+      const page = document.createElement('iframe');
+      page.src = 'photo/index.html';
+      page.title = 'Check a photo of your tiles';
+      check.append(page);
+    }
+    check.showModal();
+  });
+  document.getElementById('close').addEventListener('click', () => { check.close(); focusApp(); });
+
+  // Browsers may swallow the click of a tap that follows a swipe, so a finger or mouse counts when it lifts.
+  const pad = document.getElementById('pad');
+  let held = null;
+  pad.addEventListener('pointerdown', event => { held = event.target.closest('button'); });
+  pad.addEventListener('pointercancel', () => { held = null; });
+  pad.addEventListener('pointerup', event => {
+    const button = event.target.closest('button');
+    if (button && button === held && !button.disabled) press(button.dataset.key);
+    held = null;
+  });
+  // A click without a pointer comes from the keyboard or a screen reader.
+  pad.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button && event.detail === 0) press(button.dataset.key);
+  });
+
+  let from = null;
+  touch.addEventListener('pointerdown', event => { from = [event.clientX, event.clientY]; touch.setPointerCapture(event.pointerId); });
+  touch.addEventListener('pointercancel', () => { from = null; });
+  touch.addEventListener('pointerup', event => {
+    if (!from) return;
+    const x = event.clientX - from[0], y = event.clientY - from[1];
+    from = null;
+    focusApp();
+    if (Math.max(Math.abs(x), Math.abs(y)) < 22) press('Enter');
+    else if (Math.abs(x) > Math.abs(y)) press(x > 0 ? 'ArrowRight' : 'ArrowLeft');
+    else press(y > 0 ? 'ArrowDown' : 'ArrowUp');
+  });
+
+  // Keys that land on this page rather than in the app.
+  addEventListener('keydown', event => {
+    if (check.open || (event.target.closest?.('button') && event.key === 'Enter')) return;
+    const key = event.key === 'Escape' ? 'Back' : event.key;
+    if (!/^(Arrow(Up|Down|Left|Right)|Enter|Back)$/.test(key)) return;
+    event.preventDefault();
+    press(key);
+    focusApp();
+  });
+  addEventListener('message', event => {
+    if (event.source !== frame.contentWindow || event.data?.tileCoach !== 'state') return;
+    lens.classList.toggle('typing', event.data.typing);
+    document.getElementById('back').disabled = !event.data.canGoBack;
+  });
+  frame.addEventListener('load', focusApp);
+}
+</script>
+</body>
+</html>

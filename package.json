@@ -1,0 +1,35 @@
+{
+  "name": "tile-coach",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "pages": "tsc --noEmit && vite build --outDir docs --emptyOutDir",
+    "test:play": "node tests/e2e/play-hand.mjs all && node tests/e2e/screens.mjs",
+    "test:camera": "node tests/e2e/camera-trouble.mjs",
+    "test:speed": "node tests/e2e/speed.mjs 1 && node tests/e2e/speed.mjs 12",
+    "try-page": "npm run build && node tools/try-page/build.mjs try"
+  },
+  "dependencies": {
+    "@wearables-ui-toolkit/icons": "131.50.0",
+    "@wearables-ui-toolkit/mrbd": "131.50.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.1.1",
+    "playwright": "1.55.0",
+    "sharp": "0.35.4",
+    "typescript": "5.9.3",
+    "vite": "8.0.0",
+    "vitest": "5.1.2"
+  }
+}
